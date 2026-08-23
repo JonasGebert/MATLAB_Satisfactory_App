@@ -65,11 +65,34 @@ Zielfunktionen (waehlbar, alle linear):
 
 | Ziel | Vektor `c` |
 |---|---|
-| minimiere Rohstoffeinsatz | Gewicht je Rohstoff auf `e` |
-| minimiere Stromverbrauch | `P_basis(r)` auf `x` |
-| minimiere Gebaeudezahl | `1` auf `x` |
+| `rawMaterial` | Gewicht je Rohstoff auf `e` |
+| `power` | `P_basis(r)` auf `x` |
+| `buildings` | `1` auf `x` |
 
 Geloest mit `linprog` aus der Optimization Toolbox.
+
+### Was "minimiere Rohstoffeinsatz" heisst
+
+Ohne Gewichtung ist das Ziel bedeutungslos: eine Einheit Uran waere so viel wert wie
+eine Einheit Kalkstein, obwohl es auf der Karte 5 Uran-Nodes gibt und 94 Kalkstein-Nodes.
+
+Zwei Gewichtungen stehen zur Wahl:
+
+- `equal` - jede Einheit zaehlt 1. Ehrlich, aber blind.
+- `scarcity` (Standard) - Gewicht = groesste Kartenkapazitaet der beteiligten Rohstoffe
+  geteilt durch die eigene. Eisen bekommt 1, Kohle 2.18, Rohquarz 6.82, Uran 43.9.
+  Rohstoffe ohne Kapazitaetsgrenze, praktisch nur Wasser, zaehlen 0.
+
+Die Gewichtung ist keine Kosmetik: bei Quarzkristall kippt sie die Rezeptwahl. Nach
+Knappheit gewinnt das Fused-Rezept, das Rohquarz gegen die reichlichere Kohle tauscht,
+gleichgewichtet gewinnt das Standardrezept. `tests/tPlanner.m` haelt beide Faelle fest.
+
+Der Bezugswert ist bewusst die groesste Kapazitaet **der im Problem vorkommenden**
+Rohstoffe, nicht die globale. Damit sind die Gewichte innerhalb einer Anfrage
+vergleichbar und haengen nicht davon ab, ob irgendwo Uran in der Datenbasis steht.
+
+Was die Gewichtung *nicht* leistet: sie kennt keine Node-Positionen und keine
+Transportwege. "Knapp" heisst hier "selten auf der Karte", nicht "weit weg von hier".
 
 ### Warum Overclock nicht ins LP gehoert
 
@@ -113,10 +136,20 @@ ohne Global Optimization Toolbox nicht loest.
 
 | Klasse | Aufgabe |
 |---|---|
-| `ProblemBuilder` | baut `S`, `d`, Schranken aus `Database` und der Nutzeranfrage |
-| `LpSolver` | ruft `linprog`, prueft `exitflag`, wirft sprechende Fehler |
+| `ProblemBuilder` | baut `S`, `d`, Schranken und Zielvektor aus `Database` und der Anfrage |
+| `LpSolver` | ruft `linprog`, uebersetzt `exitflag` in sprechende Fehler |
+| `Planner` | orchestriert das Ganze: Datenbasis -> Problem -> Loesung -> `SolveResult` |
 | `Clocking` | Nachbearbeitung: Maschinen-Aequivalente zu ganzen Gebaeuden + Takt + Sloops |
 | `SolveResult` | Ergebnisobjekt: Gebaeudeliste, Rohstoffe, Strom, Nebenprodukte, Warnungen |
+
+`Planner.plan` ist der einzige Einstiegspunkt, den die UI kennen muss:
+
+```matlab
+db = satisfactory.data.Database.instance();
+d  = struct("item", "reinforced-iron-plate", "ratePerMinute", 5);
+r  = satisfactory.solve.Planner.plan(db, d, "Alternates", "alt-cast-screw");
+disp(r.buildingTable())
+```
 
 ### `+ui`
 
@@ -136,12 +169,13 @@ Aenderungen ueber ein Event zurueck an `MainWindow`. Kein Panel ruft den Solver 
 
 ```
 UI-Eingabe
-  -> solve.ProblemBuilder  (Database -> Matrizen)
-  -> solve.LpSolver        (linprog -> x, e, s)
-  -> solve.Clocking        (x -> ganze Gebaeude, Takt, Sloops)
-  -> model.Logistics       (Raten -> Bandstufen, Engpasswarnungen)
-  -> solve.SolveResult
-  -> ui.panel.ResultPanel
+  -> solve.Planner
+       -> solve.ProblemBuilder  (Database -> Matrizen)
+       -> solve.LpSolver        (linprog -> x, e, s)
+       -> solve.SolveResult     (Gebaeude, Rohstoffe, Ueberschuesse, Strom)
+  -> solve.Clocking        (x -> ganze Gebaeude, Takt, Sloops)     [M4]
+  -> model.Logistics       (Raten -> Bandstufen, Engpasswarnungen) [M4]
+  -> ui.panel.ResultPanel                                          [M5]
 ```
 
 ## Bewusst nicht enthalten

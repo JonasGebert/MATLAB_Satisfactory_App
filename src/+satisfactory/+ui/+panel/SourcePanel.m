@@ -13,6 +13,7 @@ classdef SourcePanel < handle
         RateLabel    matlab.ui.control.Label
         PowerLabel   matlab.ui.control.Label
         BeltLabel    matlab.ui.control.Label
+        NodeLabel    matlab.ui.control.Label
     end
 
     methods
@@ -44,8 +45,8 @@ classdef SourcePanel < handle
     methods (Access = private)
         function build(obj, parent)
             obj.Panel = uipanel(parent, "Title", "Foerderung");
-            g = uigridlayout(obj.Panel, [8 2]);
-            g.RowHeight   = repmat({26}, 1, 8);
+            g = uigridlayout(obj.Panel, [9 2]);
+            g.RowHeight   = repmat({26}, 1, 9);
             g.ColumnWidth = {110, '1x'};
 
             isMiner  = arrayfun(@(r) r.Extractor == "miner", obj.Db.Resources);
@@ -90,6 +91,9 @@ classdef SourcePanel < handle
 
             uilabel(g, "Text", "Band noetig");
             obj.BeltLabel = uilabel(g, "Text", "-");
+
+            uilabel(g, "Text", "Nodes (Karte)");
+            obj.NodeLabel = uilabel(g, "Text", "-");
         end
 
         function refresh(obj)
@@ -107,6 +111,12 @@ classdef SourcePanel < handle
             tiers = struct("tier", num2cell([obj.Db.Belts.tier]), ...
                            "capacity", num2cell(capacities));
             tier = satisfactory.model.Logistics.requiredTier(rate, tiers);
+
+            res = obj.Db.resource(string(obj.ResourceDrop.Value));
+            obj.NodeLabel.Text = sprintf("%d unrein / %d normal / %d rein  (%s: %d)", ...
+                res.nodeCount("impure"), res.nodeCount("normal"), res.nodeCount("pure"), ...
+                obj.PurityDrop.Items{strcmp(obj.PurityDrop.ItemsData, obj.PurityDrop.Value)}, ...
+                res.nodeCount(purity));
 
             obj.RateLabel.Text  = sprintf("%.4g Items/min", rate);
             obj.PowerLabel.Text = sprintf("%.4g MW", power);

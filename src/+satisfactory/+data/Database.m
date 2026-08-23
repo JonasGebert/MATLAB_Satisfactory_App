@@ -73,6 +73,18 @@ classdef Database < handle
             rs = obj.Recipes(keep);
         end
 
+        function r = resource(obj, id)
+            r = obj.lookup(obj.Resources, id, "Ressource");
+        end
+
+        function tf = isRaw(obj, id)
+            arguments
+                obj
+                id (1,1) string
+            end
+            tf = any([obj.Resources.Id] == id);
+        end
+
         function m = miner(obj, buildingId)
             % MINER  Grunddaten einer Miner-Stufe aus resources.json.
             arguments

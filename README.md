@@ -52,10 +52,14 @@ Solver und UI sind als Skelett angelegt - siehe [docs/ROADMAP.md](docs/ROADMAP.m
 
 ## Datenstand
 
-Spielversion **1.1**. 74 Rezepte (32 Standard, 42 Alt-Rezepte), 43 Items, 16 Gebaeude -
+Spielversion **1.1**. 112 Rezepte (48 Standard, 64 Alt-Rezepte), 60 Items, 18 Gebaeude -
 jeder Eintrag einzeln gegen die Wiki-Seite des jeweiligen Items geprueft, Stand 2026-08-23.
 Jede Datei nennt in `_meta` ihre Quellen und ihren Pruefstand.
 
-Was fehlt: Rezepte mit Schwefelsaeure, Petrolkoks, verdichteter Kohle, Stickstoff oder
-verpackten Fluiden, sowie alles ab Tier 8. Die Liste steht in
+Abgedeckt sind die Ketten von Erz bis Turbomotor, Supercomputer und schwerem modularem
+Rahmen, einschliesslich Schwefelsaeure, Petrolkoks, Aluminium und Stickstoff aus
+Resource Wells.
+
+Was fehlt: Kernkette, Ficsonium und Quantentechnik, verpackte Fluide sowie die Rezepte
+von Konverter und Teilchenbeschleuniger. Die Liste steht in
 [docs/GAME_MECHANICS.md](docs/GAME_MECHANICS.md) unter "Offene Punkte".

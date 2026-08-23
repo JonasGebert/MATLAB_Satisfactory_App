@@ -222,12 +222,15 @@ und die Loesung muss ausweisen, welche Senke wie viel abfuehrt.
 
 Werte, die noch geprueft werden muessen, bevor sie in `data/` mit `"verified": true` landen:
 
-- [ ] Resource Well Pressurizer: Leistung, Satellitenraten je Reinheit, Anzahl Satelliten pro Well.
+- [x] Resource Well Pressurizer und Stickstoff-Wells: geprueft am 2026-08-23.
+- [ ] Rohoel-Wells als eigene Eintraege in resources.json (die Node-Zahlen stehen da, die Wells noch nicht).
 - [ ] Verpacker und Mixer: Leistung und Slotzahlen direkt auf der jeweiligen Wiki-Seite gegenpruefen.
 - [ ] Teilchenbeschleuniger / Quantenkodierer / Konverter: exakte Leistungsspannen je Rezept.
 - [x] Rezepte der Grundketten und ihre Alt-Rezepte: 74 Stueck, alle einzeln gegen die Wiki-Itemseite geprueft (2026-08-23).
-- [ ] Rezepte mit Schwefelsaeure, Petrolkoks, verdichteter Kohle, Stickstoff oder verpackten Fluiden fehlen noch.
-- [ ] Rezepte ab Tier 8 (Kernkette, Ficsonium, Quantentechnik) fehlen komplett.
+- [x] Schwefelsaeure, Petrolkoks, verdichtete Kohle und Stickstoff sind erfasst (2026-08-23).
+- [ ] Verpackte Fluide (Verpacker) fehlen weiterhin.
+- [ ] Kernkette, Ficsonium und Quantentechnik fehlen weiterhin komplett.
+- [ ] Konverter- und Teilchenbeschleuniger-Rezepte fehlen (Leistung ist dort rezeptabhaengig).
 - [ ] AWESOME-Sink-Punktwerte pro Item (fuer die Zielfunktion "minimiere Rohstoffwert").
 - [ ] Foerderband-Lift-Durchsatz (im Wiki nicht in der Bandtabelle enthalten).
 

@@ -41,7 +41,10 @@ Diese sind nicht verhandelbar. Wenn eine Aufgabe sie zu brechen verlangt, erst n
 - **Argumente:** jede oeffentliche Funktion nutzt einen `arguments`-Block mit Typ- und
   Wertebereichspruefung. Kein `nargin`-Gebastel, kein `inputParser`.
 - **Fehler:** `error("satisfactory:<modul>:<ursache>", "...")` mit Namespace-ID, damit
-  Tests gezielt darauf pruefen koennen.
+  Tests gezielt darauf pruefen koennen. Mehrzeilige Meldungen mit `+` verketten,
+  **nie** mit `[ ]`: `["a" "b"]` ist ein String-*Array*, und `error` wirft darauf einen
+  ganz anderen Fehler als den beabsichtigten. Bei einfachen Anfuehrungszeichen geht `[ ]`,
+  bei doppelten nicht - deshalb hier durchgehend `+`.
 - **Keine Skript-Globals.** Kein `global`, kein `evalin`, kein `assignin`. Zustand lebt in
   Objekten (`handle`-Klassen fuer UI und Datenbank, `value`-Klassen fuer Datensaetze).
 - **Vektorisieren.** Der Solver arbeitet auf Matrizen. Schleifen ueber Rezepte sind ein

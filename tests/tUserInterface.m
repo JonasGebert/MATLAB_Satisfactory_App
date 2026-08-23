@@ -67,6 +67,76 @@ classdef tUserInterface < matlab.unittest.TestCase
             tc.verifyTrue(startsWith(string(p.PowerLabel.Text), "151"));
         end
 
+        function nodeCountsFollowTheChosenResource(tc)
+            p = tc.App.SourcePanel;
+            p.ResourceDrop.Value = 'iron-ore';
+            tc.fire(p.ResourceDrop);
+            tc.verifyTrue(contains(string(p.NodeLabel.Text), "39 unrein"));
+            tc.verifyTrue(contains(string(p.NodeLabel.Text), "46 rein"));
+
+            p.ResourceDrop.Value = 'uranium';
+            tc.fire(p.ResourceDrop);
+            tc.verifyTrue(contains(string(p.NodeLabel.Text), "3 unrein"));
+        end
+
+        function targetPanelComputesTheChain(tc)
+            tc.assumeTrue(satisfactory.solve.LpSolver.isAvailable(), ...
+                "Ohne linprog kein Ketten-Solver.");
+            p = tc.App.TargetPanel;
+            p.ItemDrop.Value  = 'reinforced-iron-plate';
+            p.RateField.Value = 5;
+            tc.App.compute(p.request());
+
+            r = tc.App.LastResult;
+            tc.verifyEqual(r.rawRate("iron-ore"), 60, "AbsTol", 1e-6);
+            % Nach der Taktverteilung stehen ganze Gebaeude in der Tabelle.
+            counts = [r.Buildings.count];
+            tc.verifyEqual(counts, round(counts));
+            tc.verifyEqual(sum(counts), 8);
+
+            data = tc.App.ResultPanel.Table.Data;
+            tc.verifyEqual(height(data), numel(r.Buildings));
+            tc.verifyTrue(contains(string(tc.App.ResultPanel.Summary.Text), "8 Gebaeude"));
+            tc.verifyTrue(contains(string(tc.App.ResultPanel.RawLabel.Text), "Eisenerz"));
+        end
+
+        function alternateSelectionReachesTheSolver(tc)
+            tc.assumeTrue(satisfactory.solve.LpSolver.isAvailable());
+            p = tc.App.TargetPanel;
+            p.ItemDrop.Value  = 'iron-ingot';
+            p.RateField.Value = 30;
+            p.AlternateList.Value = {'alt-pure-iron-ingot'};
+            tc.App.compute(p.request());
+
+            r = tc.App.LastResult;
+            tc.verifyEqual(r.recipeIds(), "alt-pure-iron-ingot");
+            tc.verifyEqual(r.rawRate("iron-ore"), 30 * 7 / 13, "AbsTol", 1e-6);
+        end
+
+        function somersloopFieldReachesTheSolver(tc)
+            tc.assumeTrue(satisfactory.solve.LpSolver.isAvailable());
+            p = tc.App.TargetPanel;
+            p.ItemDrop.Value   = 'iron-ingot';
+            p.RateField.Value  = 30;
+            p.SloopField.Value = 1;
+            tc.App.compute(p.request());
+
+            r = tc.App.LastResult;
+            tc.verifyEqual(r.rawRate("iron-ore"), 15, "AbsTol", 1e-6);
+            tc.verifyEqual(r.Buildings.sloops, 1);
+            tc.verifyTrue(contains(string(tc.App.ResultPanel.Summary.Text), "Somersloops"));
+        end
+
+        function failedRequestLandsInTheWindowNotTheConsole(tc)
+            tc.assumeTrue(satisfactory.solve.LpSolver.isAvailable());
+            req = tc.App.TargetPanel.request();
+            req.demand.item = "gibt-es-nicht";
+            tc.App.compute(req);
+
+            tc.verifyEqual(string(tc.App.ResultPanel.Summary.Text), "Keine Loesung");
+            tc.verifyNotEmpty(tc.App.ResultPanel.Messages.Value);
+        end
+
         function resourceDropdownListsOnlyMineables(tc)
             % Wasser und Rohoel haben keinen Miner und duerfen hier nicht auftauchen.
             p = tc.App.SourcePanel;

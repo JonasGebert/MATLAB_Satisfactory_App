@@ -49,6 +49,23 @@
     {"id": "heavy-oil-residue", "name": "Heavy Oil Residue", "nameDe": "Schweres Oelrestprodukt", "form": "fluid", "category": "fluid", "stackSize": null, "sinkPoints": null, "verified": true},
     {"id": "polymer-resin", "name": "Polymer Resin", "nameDe": "Polymerharz", "form": "solid", "category": "part", "stackSize": 500, "sinkPoints": null, "verified": true},
     {"id": "fuel", "name": "Fuel", "nameDe": "Treibstoff", "form": "fluid", "category": "fluid", "stackSize": null, "sinkPoints": null, "verified": true},
-    {"id": "alumina-solution", "name": "Alumina Solution", "nameDe": "Aluminiumoxidloesung", "form": "fluid", "category": "fluid", "stackSize": null, "sinkPoints": null, "verified": true}
+    {"id": "alumina-solution", "name": "Alumina Solution", "nameDe": "Aluminiumoxidloesung", "form": "fluid", "category": "fluid", "stackSize": null, "sinkPoints": null, "verified": true},
+    {"id": "nitrogen-gas", "name": "Nitrogen Gas", "nameDe": "Stickstoffgas", "form": "gas", "category": "raw", "stackSize": null, "sinkPoints": null, "verified": true},
+    {"id": "sulfuric-acid", "name": "Sulfuric Acid", "nameDe": "Schwefelsaeure", "form": "fluid", "category": "fluid", "stackSize": null, "sinkPoints": null, "verified": true},
+    {"id": "petroleum-coke", "name": "Petroleum Coke", "nameDe": "Petrolkoks", "form": "solid", "category": "part", "stackSize": 200, "sinkPoints": null, "verified": true},
+    {"id": "compacted-coal", "name": "Compacted Coal", "nameDe": "Verdichtete Kohle", "form": "solid", "category": "part", "stackSize": 100, "sinkPoints": null, "verified": true},
+    {"id": "aluminum-casing", "name": "Aluminum Casing", "nameDe": "Aluminiumgehaeuse", "form": "solid", "category": "part", "stackSize": 200, "sinkPoints": null, "verified": true},
+    {"id": "alclad-aluminum-sheet", "name": "Alclad Aluminum Sheet", "nameDe": "Alclad-Aluminiumblech", "form": "solid", "category": "part", "stackSize": 200, "sinkPoints": null, "verified": true},
+    {"id": "battery", "name": "Battery", "nameDe": "Batterie", "form": "solid", "category": "part", "stackSize": 200, "sinkPoints": null, "verified": true},
+    {"id": "computer", "name": "Computer", "nameDe": "Computer", "form": "solid", "category": "part", "stackSize": 50, "sinkPoints": null, "verified": true},
+    {"id": "crystal-oscillator", "name": "Crystal Oscillator", "nameDe": "Kristalloszillator", "form": "solid", "category": "part", "stackSize": 100, "sinkPoints": null, "verified": true},
+    {"id": "ai-limiter", "name": "AI Limiter", "nameDe": "KI-Begrenzer", "form": "solid", "category": "part", "stackSize": 100, "sinkPoints": null, "verified": true},
+    {"id": "high-speed-connector", "name": "High-Speed Connector", "nameDe": "Hochgeschwindigkeitsverbinder", "form": "solid", "category": "part", "stackSize": 100, "sinkPoints": null, "verified": true},
+    {"id": "heavy-modular-frame", "name": "Heavy Modular Frame", "nameDe": "Schwerer modularer Rahmen", "form": "solid", "category": "part", "stackSize": 50, "sinkPoints": null, "verified": true},
+    {"id": "radio-control-unit", "name": "Radio Control Unit", "nameDe": "Funksteuereinheit", "form": "solid", "category": "part", "stackSize": 100, "sinkPoints": null, "verified": true},
+    {"id": "supercomputer", "name": "Supercomputer", "nameDe": "Supercomputer", "form": "solid", "category": "part", "stackSize": 50, "sinkPoints": null, "verified": true},
+    {"id": "heat-sink", "name": "Heat Sink", "nameDe": "Kuehlkoerper", "form": "solid", "category": "part", "stackSize": 100, "sinkPoints": null, "verified": true},
+    {"id": "cooling-system", "name": "Cooling System", "nameDe": "Kuehlsystem", "form": "solid", "category": "part", "stackSize": 100, "sinkPoints": null, "verified": true},
+    {"id": "turbo-motor", "name": "Turbo Motor", "nameDe": "Turbomotor", "form": "solid", "category": "part", "stackSize": 50, "sinkPoints": null, "verified": true}
   ]
 }

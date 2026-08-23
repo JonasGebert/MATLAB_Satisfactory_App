@@ -5,48 +5,46 @@
 Ordnerstruktur, CLAUDE.md, dokumentierte Spielmechanik, JSON-Schema, Seed-Datenbasis,
 Klassenskelette, Kernformeln implementiert und getestet.
 
-## M1 – Datenbasis und Formeln
+## M1 - Datenbasis und Formeln (erledigt)
 
-- [ ] `data.Database` laedt und cached alle JSON-Dateien, `tools/validateData.m` laeuft gruen
-- [ ] `model.Extraction` vollstaendig: Rate, Leistung, Bandengpass
-- [ ] `model.ClockSpeed` und `model.Somersloop` vollstaendig
-- [ ] Tests decken jeden Wert aus GAME_MECHANICS.md ab
+`data.Database` laedt und cached alle JSON-Dateien, `tools/validateData.m` laeuft gruen,
+`model.Extraction`, `model.ClockSpeed`, `model.Somersloop` und `model.Logistics` sind
+implementiert und gegen die belegten Wiki-Werte getestet.
 
-**Fertig, wenn:** eine MATLAB-Zeile die Frage "Miner Mk.2 auf reinem Eisen bei 180 % Takt"
-korrekt mit Rate, Leistung und noetiger Bandstufe beantwortet.
+## M2 - Solverkern (erledigt)
 
-## M2 – Vorwaertsmodus ohne UI
+`solve.ProblemBuilder` baut die Stoechiometriematrix, den Zielvektor und die Schranken.
+`solve.LpSolver` loest und uebersetzt `exitflag`. `solve.Planner` setzt beides zu einem
+`SolveResult` zusammen.
 
-- [ ] `solve.ProblemBuilder` baut die Stoechiometriematrix aus der Rezeptdatenbasis
-- [ ] `solve.LpSolver` loest das Grundproblem, `exitflag` sauber uebersetzt
-- [ ] `solve.SolveResult` mit Gebaeudeliste, Rohstoffbedarf, Gesamtleistung
+Nachgerechnete Probe: 5 verstaerkte Eisenplatten/min ergeben 60 Erz/min ueber 7
+Maschinen-Aequivalente bei 39 MW.
 
-**Fertig, wenn:** "1 Miner Mk.2, reiner Eisen-Node" die korrekte Zahl Schmelzen liefert
-und der Test das gegen eine handgerechnete Kette prueft.
+## M3 - Rueckwaertsmodus (erledigt bis auf die Oberflaeche)
 
-## M3 – Rueckwaertsmodus
+- [x] Zielrate als rechte Seite, mehrstufige Ketten
+- [x] Nebenprodukt-Senken explizit, mit Warnung bei nicht entsorgtem Ueberschuss
+- [x] Zielfunktion umschaltbar (`rawMaterial` / `power` / `buildings`)
+- [x] Rohstoffgewichtung nach Knappheit, umschaltbar auf Gleichgewichtung
+- [x] Alt-Rezepte als Freischaltliste, Node-Kapazitaeten als Obergrenze
+- [ ] Bedienung ueber die UI statt ueber die Kommandozeile - kommt mit M5
 
-- [ ] Zielrate als rechte Seite, mehrstufige Ketten
-- [ ] Nebenprodukt-Senken explizit, mit Warnung bei nicht entsorgtem Nebenprodukt
-- [ ] Zielfunktion umschaltbar (Rohstoff / Strom / Gebaeudezahl)
-- [ ] Node-Kapazitaeten als Obergrenze
+## M4 - Takt, Somersloops, Logistik (erledigt)
 
-**Fertig, wenn:** "60 verstaerkte Eisenplatten/min" die vollstaendige Kette inklusive
-Schrauben liefert und die Erzmenge gegen einen bekannten Web-Rechner passt.
+- [x] `solve.Clocking` verteilt Maschinen-Aequivalente auf ganze Gebaeude
+- [x] drei Verteilstrategien waehlbar, Durchsatz bleibt in allen erhalten
+- [x] Somersloops als eigene LP-Spalten je Rezept, Budget als Nebenbedingung
+- [x] tatsaechlicher Sloop-Verbrauch nach dem Aufrunden wird nachgezaehlt und gemeldet
+- [x] Warnung, wenn ein Gebaeude mehr aus einem Ausgang schiebt als das schnellste Band traegt
 
-## M4 – Takt, Somersloops, Logistik
+## M5 - UI (steht, Feinschliff offen)
 
-- [ ] `solve.Clocking` verteilt Maschinen-Aequivalente auf ganze Gebaeude
-- [ ] drei Verteilstrategien waehlbar
-- [ ] Somersloop-Budget als Nebenbedingung der Nachbearbeitung
-- [ ] `model.Logistics` warnt bei Bandueberlauf und schlaegt die noetige Stufe vor
-
-## M5 – UI
-
-- [ ] `ui.MainWindow` mit Grid-Layout und Modusumschaltung
-- [ ] `SourcePanel`, `TargetPanel`, `ResultPanel`, `SettingsPanel`
-- [ ] Ergebnistabelle sortierbar, Kennzahlenleiste (Strom, Gebaeude, Rohstoffe)
-- [ ] Warnungen sichtbar, nicht in der Konsole
+- [x] `ui.MainWindow` mit Grid-Layout, Vorwaerts- und Rueckwaertsmodus nebeneinander
+- [x] `SourcePanel`, `TargetPanel`, `ResultPanel`
+- [x] Ergebnistabelle mit Gebaeude, Rezept, Anzahl, Takt, Sloops, Leistung
+- [x] Warnungen und Fehler landen im Fenster, nicht in der Konsole
+- [ ] Tabelle sortierbar, Spaltenbreiten sinnvoll
+- [ ] Rohstoffe als eigene Tabelle statt als Textzeile
 
 ## M6 – Alt-Rezepte und Feinschliff
 

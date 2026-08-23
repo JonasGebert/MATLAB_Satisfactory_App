@@ -1,29 +1,29 @@
 {
   "_meta": {
-    "gameVersion": "1.1",
-    "checkedAgainst": "https://satisfactory.wiki.gg/wiki/ (Einzelseiten je Gebaeude)",
-    "checkedOn": "2026-08-23",
-    "complete": false,
-    "note": "powerMW gilt bei 100 % Takt ohne Somersloops. Gebaeude mit rezeptabhaengiger Leistung tragen ein [min,max]-Array und sind fuer v1 ausgeklammert."
+      "gameVersion": "1.1",
+      "checkedAgainst": "https://satisfactory.wiki.gg/wiki/ (Einzelseiten je Gebaeude) , https://satisfactory.wiki.gg/wiki/Resource_Well_Pressurizer",
+      "checkedOn": "2026-08-23",
+      "complete": false,
+      "note": "powerMW gilt bei 100 % Takt ohne Somersloops. Gebaeude mit rezeptabhaengiger Leistung tragen ein [min,max]-Array und sind fuer v1 ausgeklammert."
   },
   "buildings": [
-    { "id": "miner-mk1",       "name": "Miner Mk.1",       "nameDe": "Miner Mk.1",       "category": "extractor",    "powerMW": 5,   "somersloopSlots": 0, "ports": { "beltIn": 0, "beltOut": 1, "pipeIn": 0, "pipeOut": 0 }, "verified": true },
-    { "id": "miner-mk2",       "name": "Miner Mk.2",       "nameDe": "Miner Mk.2",       "category": "extractor",    "powerMW": 15,  "somersloopSlots": 0, "ports": { "beltIn": 0, "beltOut": 1, "pipeIn": 0, "pipeOut": 0 }, "verified": true },
-    { "id": "miner-mk3",       "name": "Miner Mk.3",       "nameDe": "Miner Mk.3",       "category": "extractor",    "powerMW": 45,  "somersloopSlots": 0, "ports": { "beltIn": 0, "beltOut": 1, "pipeIn": 0, "pipeOut": 0 }, "verified": true },
-    { "id": "water-extractor", "name": "Water Extractor",  "nameDe": "Wasserextraktor",  "category": "extractor",    "powerMW": 20,  "somersloopSlots": 0, "ports": { "beltIn": 0, "beltOut": 0, "pipeIn": 0, "pipeOut": 1 }, "verified": true },
-    { "id": "oil-extractor",   "name": "Oil Extractor",    "nameDe": "Oelextraktor",     "category": "extractor",    "powerMW": 40,  "somersloopSlots": 0, "ports": { "beltIn": 0, "beltOut": 0, "pipeIn": 0, "pipeOut": 1 }, "verified": true },
-
-    { "id": "smelter",         "name": "Smelter",          "nameDe": "Schmelze",         "category": "manufacturer", "powerMW": 4,   "somersloopSlots": 1, "ports": { "beltIn": 1, "beltOut": 1, "pipeIn": 0, "pipeOut": 0 }, "verified": true },
-    { "id": "constructor",     "name": "Constructor",      "nameDe": "Konstruktor",      "category": "manufacturer", "powerMW": 4,   "somersloopSlots": 1, "ports": { "beltIn": 1, "beltOut": 1, "pipeIn": 0, "pipeOut": 0 }, "verified": true },
-    { "id": "assembler",       "name": "Assembler",        "nameDe": "Assembler",        "category": "manufacturer", "powerMW": 15,  "somersloopSlots": 2, "ports": { "beltIn": 2, "beltOut": 1, "pipeIn": 0, "pipeOut": 0 }, "verified": true },
-    { "id": "foundry",         "name": "Foundry",          "nameDe": "Giesserei",        "category": "manufacturer", "powerMW": 16,  "somersloopSlots": 2, "ports": { "beltIn": 2, "beltOut": 1, "pipeIn": 0, "pipeOut": 0 }, "verified": true },
-    { "id": "manufacturer",    "name": "Manufacturer",     "nameDe": "Fertiger",         "category": "manufacturer", "powerMW": 55,  "somersloopSlots": 4, "ports": { "beltIn": 4, "beltOut": 1, "pipeIn": 0, "pipeOut": 0 }, "verified": true },
-    { "id": "refinery",        "name": "Refinery",         "nameDe": "Raffinerie",       "category": "manufacturer", "powerMW": 30,  "somersloopSlots": 2, "ports": { "beltIn": 1, "beltOut": 1, "pipeIn": 1, "pipeOut": 1 }, "verified": true },
-    { "id": "packager",        "name": "Packager",         "nameDe": "Verpacker",        "category": "manufacturer", "powerMW": 10,  "somersloopSlots": 0, "ports": { "beltIn": 1, "beltOut": 1, "pipeIn": 1, "pipeOut": 1 }, "verified": false },
-    { "id": "blender",         "name": "Blender",          "nameDe": "Mixer",            "category": "manufacturer", "powerMW": 75,  "somersloopSlots": 4, "ports": { "beltIn": 2, "beltOut": 1, "pipeIn": 2, "pipeOut": 1 }, "verified": false },
-
-    { "id": "particle-accelerator", "name": "Particle Accelerator", "nameDe": "Teilchenbeschleuniger", "category": "manufacturer", "powerMW": [250, 1500], "somersloopSlots": 4, "ports": { "beltIn": 2, "beltOut": 1, "pipeIn": 1, "pipeOut": 0 }, "verified": false, "excludedFromV1": true },
-    { "id": "quantum-encoder",      "name": "Quantum Encoder",      "nameDe": "Quantenkodierer",       "category": "manufacturer", "powerMW": [100, 2000], "somersloopSlots": 4, "ports": { "beltIn": 3, "beltOut": 1, "pipeIn": 1, "pipeOut": 0 }, "verified": false, "excludedFromV1": true },
-    { "id": "converter",            "name": "Converter",            "nameDe": "Konverter",             "category": "manufacturer", "powerMW": [100, 400],  "somersloopSlots": 2, "ports": { "beltIn": 2, "beltOut": 1, "pipeIn": 0, "pipeOut": 1 }, "verified": false, "excludedFromV1": true }
+    {"id": "miner-mk1", "name": "Miner Mk.1", "nameDe": "Miner Mk.1", "category": "extractor", "powerMW": 5, "somersloopSlots": 0, "ports": {"beltIn": 0, "beltOut": 1, "pipeIn": 0, "pipeOut": 0}, "verified": true},
+    {"id": "miner-mk2", "name": "Miner Mk.2", "nameDe": "Miner Mk.2", "category": "extractor", "powerMW": 15, "somersloopSlots": 0, "ports": {"beltIn": 0, "beltOut": 1, "pipeIn": 0, "pipeOut": 0}, "verified": true},
+    {"id": "miner-mk3", "name": "Miner Mk.3", "nameDe": "Miner Mk.3", "category": "extractor", "powerMW": 45, "somersloopSlots": 0, "ports": {"beltIn": 0, "beltOut": 1, "pipeIn": 0, "pipeOut": 0}, "verified": true},
+    {"id": "water-extractor", "name": "Water Extractor", "nameDe": "Wasserextraktor", "category": "extractor", "powerMW": 20, "somersloopSlots": 0, "ports": {"beltIn": 0, "beltOut": 0, "pipeIn": 0, "pipeOut": 1}, "verified": true},
+    {"id": "oil-extractor", "name": "Oil Extractor", "nameDe": "Oelextraktor", "category": "extractor", "powerMW": 40, "somersloopSlots": 0, "ports": {"beltIn": 0, "beltOut": 0, "pipeIn": 0, "pipeOut": 1}, "verified": true},
+    {"id": "smelter", "name": "Smelter", "nameDe": "Schmelze", "category": "manufacturer", "powerMW": 4, "somersloopSlots": 1, "ports": {"beltIn": 1, "beltOut": 1, "pipeIn": 0, "pipeOut": 0}, "verified": true},
+    {"id": "constructor", "name": "Constructor", "nameDe": "Konstruktor", "category": "manufacturer", "powerMW": 4, "somersloopSlots": 1, "ports": {"beltIn": 1, "beltOut": 1, "pipeIn": 0, "pipeOut": 0}, "verified": true},
+    {"id": "assembler", "name": "Assembler", "nameDe": "Assembler", "category": "manufacturer", "powerMW": 15, "somersloopSlots": 2, "ports": {"beltIn": 2, "beltOut": 1, "pipeIn": 0, "pipeOut": 0}, "verified": true},
+    {"id": "foundry", "name": "Foundry", "nameDe": "Giesserei", "category": "manufacturer", "powerMW": 16, "somersloopSlots": 2, "ports": {"beltIn": 2, "beltOut": 1, "pipeIn": 0, "pipeOut": 0}, "verified": true},
+    {"id": "manufacturer", "name": "Manufacturer", "nameDe": "Fertiger", "category": "manufacturer", "powerMW": 55, "somersloopSlots": 4, "ports": {"beltIn": 4, "beltOut": 1, "pipeIn": 0, "pipeOut": 0}, "verified": true},
+    {"id": "refinery", "name": "Refinery", "nameDe": "Raffinerie", "category": "manufacturer", "powerMW": 30, "somersloopSlots": 2, "ports": {"beltIn": 1, "beltOut": 1, "pipeIn": 1, "pipeOut": 1}, "verified": true},
+    {"id": "packager", "name": "Packager", "nameDe": "Verpacker", "category": "manufacturer", "powerMW": 10, "somersloopSlots": 0, "ports": {"beltIn": 1, "beltOut": 1, "pipeIn": 1, "pipeOut": 1}, "verified": false},
+    {"id": "blender", "name": "Blender", "nameDe": "Mixer", "category": "manufacturer", "powerMW": 75, "somersloopSlots": 4, "ports": {"beltIn": 2, "beltOut": 1, "pipeIn": 2, "pipeOut": 1}, "verified": false},
+    {"id": "particle-accelerator", "name": "Particle Accelerator", "nameDe": "Teilchenbeschleuniger", "category": "manufacturer", "powerMW": [250, 1500], "somersloopSlots": 4, "ports": {"beltIn": 2, "beltOut": 1, "pipeIn": 1, "pipeOut": 0}, "verified": false, "excludedFromV1": true},
+    {"id": "quantum-encoder", "name": "Quantum Encoder", "nameDe": "Quantenkodierer", "category": "manufacturer", "powerMW": [100, 2000], "somersloopSlots": 4, "ports": {"beltIn": 3, "beltOut": 1, "pipeIn": 1, "pipeOut": 0}, "verified": false, "excludedFromV1": true},
+    {"id": "converter", "name": "Converter", "nameDe": "Konverter", "category": "manufacturer", "powerMW": [100, 400], "somersloopSlots": 2, "ports": {"beltIn": 2, "beltOut": 1, "pipeIn": 0, "pipeOut": 1}, "verified": false, "excludedFromV1": true},
+    {"id": "resource-well-pressurizer", "name": "Resource Well Pressurizer", "nameDe": "Ressourcenquellen-Druckerzeuger", "category": "extractor", "powerMW": 150, "somersloopSlots": 0, "ports": {"beltIn": 0, "beltOut": 0, "pipeIn": 0, "pipeOut": 1}, "verified": true},
+    {"id": "resource-well-extractor", "name": "Resource Well Extractor", "nameDe": "Ressourcenquellen-Extraktor", "category": "extractor", "powerMW": 0, "somersloopSlots": 0, "ports": {"beltIn": 0, "beltOut": 0, "pipeIn": 0, "pipeOut": 0}, "verified": true, "note": "Braucht selbst keinen Strom - die Leistung zieht der Druckerzeuger, unabhaengig von der Zahl der Extraktoren."}
   ]
 }

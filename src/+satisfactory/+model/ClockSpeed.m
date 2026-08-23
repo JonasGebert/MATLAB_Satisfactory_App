@@ -53,22 +53,48 @@ classdef ClockSpeed
             %   Nachbearbeitungsschritt nach dem LP - siehe docs/adr/0003-takt-ausserhalb-des-lp.md
             %
             %   strategy:
-            %     "even"     n = ceil(x) Gebaeude, alle auf x/n Takt (leiseste Variante)
-            %     "fullPlusRemainder" floor(x) auf 100 % plus eines auf dem Rest
+            %     "even"              n = ceil(x) Gebaeude, alle auf x/n Takt.
+            %                         Wenigste Leistung, weil Untertakten
+            %                         ueberproportional spart.
+            %     "fullPlusRemainder" floor(x) Gebaeude auf 100 %, plus eines auf dem Rest.
+            %                         Entspricht dem, was die meisten Spieler bauen.
             %     "minBuildings"      moeglichst wenige Gebaeude, dafuer uebertaktet
+            %                         bis maximal 250 %.
             %
-            %   Rueckgabe: struct-Array mit Feldern count und clockPercent.
+            %   Rueckgabe: 1xN struct mit count und clockPercent. Die Summe
+            %   count*clockPercent/100 ergibt wieder machineEquivalents.
             arguments
                 machineEquivalents (1,1) double {mustBePositive}
                 strategy (1,1) string {mustBeMember(strategy, ...
                     ["even" "fullPlusRemainder" "minBuildings"])} = "even"
             end
-            % TODO(M4): Implementierung. Erwartetes Verhalten in tests/tClockSpeed.m
-            % festhalten, bevor hier Code entsteht.
-            error("satisfactory:clock:notImplemented", ...
-                "ClockSpeed.distribute ist noch nicht implementiert (Meilenstein M4). " + ...
-                "Angefragt: %.4f Maschinen, Strategie '%s'.", machineEquivalents, strategy);
+            tol = 1e-9;
+            x = machineEquivalents;
+
+            switch strategy
+                case "even"
+                    n = ceil(x - tol);
+                    s = struct("count", n, "clockPercent", 100 * x / n);
+
+                case "fullPlusRemainder"
+                    nFull = floor(x + tol);
+                    rest  = x - nFull;
+                    s = struct("count", {}, "clockPercent", {});
+                    if nFull > 0
+                        s(end+1) = struct("count", nFull, "clockPercent", 100);
+                    end
+                    if rest > tol
+                        s(end+1) = struct("count", 1, "clockPercent", 100 * rest);
+                    end
+                    s = reshape(s, 1, []);
+
+                case "minBuildings"
+                    maxFactor = satisfactory.model.Constants.MAX_CLOCK_PERCENT / 100;
+                    n = ceil(x / maxFactor - tol);
+                    s = struct("count", n, "clockPercent", 100 * x / n);
+            end
         end
+
     end
 
     methods (Static, Access = private)

@@ -28,6 +28,10 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 
+# Von Claude beiseitegeschobene Dateien (kann nicht loeschen, nur verschieben)
+_to_delete/
+.git/_stale/
+
 # Editor
 .vscode/
 .idea/
