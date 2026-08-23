@@ -37,21 +37,23 @@ Maschinen-Aequivalente bei 39 MW.
 - [x] tatsaechlicher Sloop-Verbrauch nach dem Aufrunden wird nachgezaehlt und gemeldet
 - [x] Warnung, wenn ein Gebaeude mehr aus einem Ausgang schiebt als das schnellste Band traegt
 
-## M5 - UI (steht, Feinschliff offen)
+## M5 - UI (erledigt)
 
-- [x] `ui.MainWindow` mit Grid-Layout, Vorwaerts- und Rueckwaertsmodus nebeneinander
-- [x] `SourcePanel`, `TargetPanel`, `ResultPanel`
-- [x] Ergebnistabelle mit Gebaeude, Rezept, Anzahl, Takt, Sloops, Leistung
+- [x] `ui.MainWindow` mit Grid-Layout, Vorwaerts- und Rueckwaertsmodus verbunden
+- [x] `SourcePanel` beantwortet die Ausgangsfrage direkt: "dieser Miner speist N Schmelzen"
+- [x] Node-Ausstattung als Obergrenze fuer den Ketten-Solver uebernehmbar
+- [x] `TargetPanel` mit Zielrate, Sloop-Budget, Zielfunktion, Gewichtung, Verteilstrategie, Alt-Rezepten
+- [x] `ResultPanel` mit Gebaeudetabelle, Kennzahlen, Warnungen
 - [x] Warnungen und Fehler landen im Fenster, nicht in der Konsole
-- [ ] Tabelle sortierbar, Spaltenbreiten sinnvoll
+- [x] Excel-Export mit vier Blaettern (Gebaeude, Rohstoffe, Nebenprodukte, Hinweise)
+
+## M6 - Feinschliff
+
+- [ ] Freischaltungsprofil fuer Alt-Rezepte speichern und laden
+- [ ] Ergebnistabelle sortierbar, Spaltenbreiten sinnvoll
 - [ ] Rohstoffe als eigene Tabelle statt als Textzeile
-
-## M6 – Alt-Rezepte und Feinschliff
-
-- [ ] Vollstaendige Alt-Rezeptliste in der Datenbasis
-- [ ] Freischaltungsprofil speicher- und ladbar
-- [ ] Export der Loesung als CSV
-- [ ] Deutsche und englische Beschriftung ueber `nameDe` / `name`
+- [ ] Kernkette, Ficsonium, Quantentechnik und verpackte Fluide in die Datenbasis
+- [ ] Rezeptabhaengige Leistungsspannen (Konverter, Teilchenbeschleuniger)
 
 ## Ausdruecklich spaeter
 
