@@ -1,0 +1,113 @@
+{
+  "_meta": {
+    "gameVersion": "1.1",
+    "checkedAgainst": "https://satisfactory.wiki.gg/wiki/ - je Item die eigene Seite (Iron_Plate, Iron_Rod, Screw, Wire, Cable, Copper_Sheet, Concrete, Steel_Beam, Steel_Pipe, Quickwire, Silica, Quartz_Crystal, Reinforced_Iron_Plate, Rotor, Stator, Motor, Modular_Frame, Encased_Industrial_Beam, Plastic, Rubber, Fuel, Alumina_Solution, Aluminum_Scrap, Iron_Ingot, Copper_Ingot, Steel_Ingot, Circuit_Board)",
+    "checkedOn": "2026-08-23",
+    "complete": false,
+    "note": "amount ist die Menge PRO DURCHLAUF, nicht pro Minute. Rate = amount * 60 / durationSec. Alle Eintraege einzeln gegen die jeweilige Wiki-Itemseite geprueft. Unvollstaendig ist die Liste weiterhin: Rezepte, die Schwefelsaeure, Petrolkoks, verdichtete Kohle, Stickstoff oder verpackte Fluide brauchen, fehlen noch."
+  },
+  "recipes": [
+    { "id": "iron-ingot", "name": "Iron Ingot", "nameDe": "Eisenbarren", "building": "smelter", "durationSec": 2, "alternate": false, "inputs": [{"item":"iron-ore","amount":1}], "outputs": [{"item":"iron-ingot","amount":1}], "verified": true },
+    { "id": "alt-pure-iron-ingot", "name": "Pure Iron Ingot", "nameDe": "Reiner Eisenbarren", "building": "refinery", "durationSec": 12, "alternate": true, "inputs": [{"item":"iron-ore","amount":7},{"item":"water","amount":4}], "outputs": [{"item":"iron-ingot","amount":13}], "verified": true },
+    { "id": "alt-basic-iron-ingot", "name": "Basic Iron Ingot", "nameDe": "Einfacher Eisenbarren", "building": "foundry", "durationSec": 12, "alternate": true, "inputs": [{"item":"iron-ore","amount":5},{"item":"limestone","amount":8}], "outputs": [{"item":"iron-ingot","amount":10}], "verified": true },
+    { "id": "alt-iron-alloy-ingot", "name": "Iron Alloy Ingot", "nameDe": "Eisenlegierungsbarren", "building": "foundry", "durationSec": 12, "alternate": true, "inputs": [{"item":"iron-ore","amount":8},{"item":"copper-ore","amount":2}], "outputs": [{"item":"iron-ingot","amount":15}], "verified": true },
+
+    { "id": "copper-ingot", "name": "Copper Ingot", "nameDe": "Kupferbarren", "building": "smelter", "durationSec": 2, "alternate": false, "inputs": [{"item":"copper-ore","amount":1}], "outputs": [{"item":"copper-ingot","amount":1}], "verified": true },
+    { "id": "alt-pure-copper-ingot", "name": "Pure Copper Ingot", "nameDe": "Reiner Kupferbarren", "building": "refinery", "durationSec": 24, "alternate": true, "inputs": [{"item":"copper-ore","amount":6},{"item":"water","amount":4}], "outputs": [{"item":"copper-ingot","amount":15}], "verified": true },
+    { "id": "alt-copper-alloy-ingot", "name": "Copper Alloy Ingot", "nameDe": "Kupferlegierungsbarren", "building": "foundry", "durationSec": 6, "alternate": true, "inputs": [{"item":"copper-ore","amount":5},{"item":"iron-ore","amount":5}], "outputs": [{"item":"copper-ingot","amount":10}], "verified": true },
+
+    { "id": "caterium-ingot", "name": "Caterium Ingot", "nameDe": "Caterium-Barren", "building": "smelter", "durationSec": 4, "alternate": false, "inputs": [{"item":"caterium-ore","amount":3}], "outputs": [{"item":"caterium-ingot","amount":1}], "verified": true },
+
+    { "id": "steel-ingot", "name": "Steel Ingot", "nameDe": "Stahlbarren", "building": "foundry", "durationSec": 4, "alternate": false, "inputs": [{"item":"iron-ore","amount":3},{"item":"coal","amount":3}], "outputs": [{"item":"steel-ingot","amount":3}], "verified": true },
+    { "id": "alt-solid-steel-ingot", "name": "Solid Steel Ingot", "nameDe": "Massiver Stahlbarren", "building": "foundry", "durationSec": 3, "alternate": true, "inputs": [{"item":"iron-ingot","amount":2},{"item":"coal","amount":2}], "outputs": [{"item":"steel-ingot","amount":3}], "verified": true },
+
+    { "id": "aluminum-ingot", "name": "Aluminum Ingot", "nameDe": "Aluminiumbarren", "building": "foundry", "durationSec": 4, "alternate": false, "inputs": [{"item":"aluminum-scrap","amount":6},{"item":"silica","amount":5}], "outputs": [{"item":"aluminum-ingot","amount":4}], "verified": true },
+    { "id": "alt-pure-aluminum-ingot", "name": "Pure Aluminum Ingot", "nameDe": "Reiner Aluminiumbarren", "building": "smelter", "durationSec": 2, "alternate": true, "inputs": [{"item":"aluminum-scrap","amount":2}], "outputs": [{"item":"aluminum-ingot","amount":1}], "verified": true },
+
+    { "id": "iron-plate", "name": "Iron Plate", "nameDe": "Eisenplatte", "building": "constructor", "durationSec": 6, "alternate": false, "inputs": [{"item":"iron-ingot","amount":3}], "outputs": [{"item":"iron-plate","amount":2}], "verified": true },
+    { "id": "alt-coated-iron-plate", "name": "Coated Iron Plate", "nameDe": "Beschichtete Eisenplatte", "building": "assembler", "durationSec": 8, "alternate": true, "inputs": [{"item":"iron-ingot","amount":5},{"item":"plastic","amount":1}], "outputs": [{"item":"iron-plate","amount":10}], "verified": true },
+    { "id": "alt-steel-cast-plate", "name": "Steel Cast Plate", "nameDe": "Stahlgussplatte", "building": "foundry", "durationSec": 4, "alternate": true, "inputs": [{"item":"iron-ingot","amount":1},{"item":"steel-ingot","amount":1}], "outputs": [{"item":"iron-plate","amount":3}], "verified": true },
+
+    { "id": "iron-rod", "name": "Iron Rod", "nameDe": "Eisenstab", "building": "constructor", "durationSec": 4, "alternate": false, "inputs": [{"item":"iron-ingot","amount":1}], "outputs": [{"item":"iron-rod","amount":1}], "verified": true },
+    { "id": "alt-steel-rod", "name": "Steel Rod", "nameDe": "Stahlstab", "building": "constructor", "durationSec": 5, "alternate": true, "inputs": [{"item":"steel-ingot","amount":1}], "outputs": [{"item":"iron-rod","amount":4}], "verified": true },
+    { "id": "alt-aluminum-rod", "name": "Aluminum Rod", "nameDe": "Aluminiumstab", "building": "constructor", "durationSec": 8, "alternate": true, "inputs": [{"item":"aluminum-ingot","amount":1}], "outputs": [{"item":"iron-rod","amount":7}], "verified": true },
+
+    { "id": "screw", "name": "Screw", "nameDe": "Schraube", "building": "constructor", "durationSec": 6, "alternate": false, "inputs": [{"item":"iron-rod","amount":1}], "outputs": [{"item":"screw","amount":4}], "verified": true },
+    { "id": "alt-cast-screw", "name": "Cast Screw", "nameDe": "Gussschraube", "building": "constructor", "durationSec": 24, "alternate": true, "inputs": [{"item":"iron-ingot","amount":5}], "outputs": [{"item":"screw","amount":20}], "verified": true },
+    { "id": "alt-steel-screw", "name": "Steel Screw", "nameDe": "Stahlschraube", "building": "constructor", "durationSec": 12, "alternate": true, "inputs": [{"item":"steel-beam","amount":1}], "outputs": [{"item":"screw","amount":52}], "verified": true },
+
+    { "id": "wire", "name": "Wire", "nameDe": "Draht", "building": "constructor", "durationSec": 4, "alternate": false, "inputs": [{"item":"copper-ingot","amount":1}], "outputs": [{"item":"wire","amount":2}], "verified": true },
+    { "id": "alt-iron-wire", "name": "Iron Wire", "nameDe": "Eisendraht", "building": "constructor", "durationSec": 24, "alternate": true, "inputs": [{"item":"iron-ingot","amount":5}], "outputs": [{"item":"wire","amount":9}], "verified": true },
+    { "id": "alt-caterium-wire", "name": "Caterium Wire", "nameDe": "Caterium-Draht", "building": "constructor", "durationSec": 4, "alternate": true, "inputs": [{"item":"caterium-ingot","amount":1}], "outputs": [{"item":"wire","amount":8}], "verified": true },
+    { "id": "alt-fused-wire", "name": "Fused Wire", "nameDe": "Verschmolzener Draht", "building": "assembler", "durationSec": 20, "alternate": true, "inputs": [{"item":"copper-ingot","amount":4},{"item":"caterium-ingot","amount":1}], "outputs": [{"item":"wire","amount":30}], "verified": true },
+
+    { "id": "cable", "name": "Cable", "nameDe": "Kabel", "building": "constructor", "durationSec": 2, "alternate": false, "inputs": [{"item":"wire","amount":2}], "outputs": [{"item":"cable","amount":1}], "verified": true },
+    { "id": "alt-coated-cable", "name": "Coated Cable", "nameDe": "Beschichtetes Kabel", "building": "refinery", "durationSec": 8, "alternate": true, "inputs": [{"item":"wire","amount":5},{"item":"heavy-oil-residue","amount":2}], "outputs": [{"item":"cable","amount":9}], "verified": true },
+    { "id": "alt-insulated-cable", "name": "Insulated Cable", "nameDe": "Isoliertes Kabel", "building": "assembler", "durationSec": 12, "alternate": true, "inputs": [{"item":"wire","amount":9},{"item":"rubber","amount":6}], "outputs": [{"item":"cable","amount":20}], "verified": true },
+    { "id": "alt-quickwire-cable", "name": "Quickwire Cable", "nameDe": "Schnelldrahtkabel", "building": "assembler", "durationSec": 24, "alternate": true, "inputs": [{"item":"quickwire","amount":3},{"item":"rubber","amount":2}], "outputs": [{"item":"cable","amount":11}], "verified": true },
+
+    { "id": "copper-sheet", "name": "Copper Sheet", "nameDe": "Kupferblech", "building": "constructor", "durationSec": 6, "alternate": false, "inputs": [{"item":"copper-ingot","amount":2}], "outputs": [{"item":"copper-sheet","amount":1}], "verified": true },
+    { "id": "alt-steamed-copper-sheet", "name": "Steamed Copper Sheet", "nameDe": "Gedaempftes Kupferblech", "building": "refinery", "durationSec": 8, "alternate": true, "inputs": [{"item":"copper-ingot","amount":3},{"item":"water","amount":3}], "outputs": [{"item":"copper-sheet","amount":3}], "verified": true },
+
+    { "id": "concrete", "name": "Concrete", "nameDe": "Beton", "building": "constructor", "durationSec": 4, "alternate": false, "inputs": [{"item":"limestone","amount":3}], "outputs": [{"item":"concrete","amount":1}], "verified": true },
+    { "id": "alt-fine-concrete", "name": "Fine Concrete", "nameDe": "Feiner Beton", "building": "assembler", "durationSec": 12, "alternate": true, "inputs": [{"item":"silica","amount":3},{"item":"limestone","amount":12}], "outputs": [{"item":"concrete","amount":10}], "verified": true },
+    { "id": "alt-rubber-concrete", "name": "Rubber Concrete", "nameDe": "Kautschukbeton", "building": "assembler", "durationSec": 6, "alternate": true, "inputs": [{"item":"limestone","amount":10},{"item":"rubber","amount":2}], "outputs": [{"item":"concrete","amount":9}], "verified": true },
+    { "id": "alt-wet-concrete", "name": "Wet Concrete", "nameDe": "Nassbeton", "building": "refinery", "durationSec": 3, "alternate": true, "inputs": [{"item":"limestone","amount":6},{"item":"water","amount":5}], "outputs": [{"item":"concrete","amount":4}], "verified": true },
+
+    { "id": "steel-beam", "name": "Steel Beam", "nameDe": "Stahltraeger", "building": "constructor", "durationSec": 4, "alternate": false, "inputs": [{"item":"steel-ingot","amount":4}], "outputs": [{"item":"steel-beam","amount":1}], "verified": true },
+    { "id": "alt-aluminum-beam", "name": "Aluminum Beam", "nameDe": "Aluminiumtraeger", "building": "constructor", "durationSec": 8, "alternate": true, "inputs": [{"item":"aluminum-ingot","amount":3}], "outputs": [{"item":"steel-beam","amount":3}], "verified": true },
+    { "id": "alt-molded-beam", "name": "Molded Beam", "nameDe": "Gegossener Traeger", "building": "foundry", "durationSec": 12, "alternate": true, "inputs": [{"item":"steel-ingot","amount":24},{"item":"concrete","amount":16}], "outputs": [{"item":"steel-beam","amount":9}], "verified": true },
+
+    { "id": "steel-pipe", "name": "Steel Pipe", "nameDe": "Stahlrohr", "building": "constructor", "durationSec": 6, "alternate": false, "inputs": [{"item":"steel-ingot","amount":3}], "outputs": [{"item":"steel-pipe","amount":2}], "verified": true },
+    { "id": "alt-iron-pipe", "name": "Iron Pipe", "nameDe": "Eisenrohr", "building": "constructor", "durationSec": 12, "alternate": true, "inputs": [{"item":"iron-ingot","amount":20}], "outputs": [{"item":"steel-pipe","amount":5}], "verified": true },
+    { "id": "alt-molded-steel-pipe", "name": "Molded Steel Pipe", "nameDe": "Gegossenes Stahlrohr", "building": "foundry", "durationSec": 6, "alternate": true, "inputs": [{"item":"steel-ingot","amount":5},{"item":"concrete","amount":3}], "outputs": [{"item":"steel-pipe","amount":5}], "verified": true },
+
+    { "id": "quickwire", "name": "Quickwire", "nameDe": "Schnelldraht", "building": "constructor", "durationSec": 5, "alternate": false, "inputs": [{"item":"caterium-ingot","amount":1}], "outputs": [{"item":"quickwire","amount":5}], "verified": true },
+    { "id": "alt-fused-quickwire", "name": "Fused Quickwire", "nameDe": "Verschmolzener Schnelldraht", "building": "assembler", "durationSec": 8, "alternate": true, "inputs": [{"item":"caterium-ingot","amount":1},{"item":"copper-ingot","amount":5}], "outputs": [{"item":"quickwire","amount":12}], "verified": true },
+
+    { "id": "silica", "name": "Silica", "nameDe": "Silika", "building": "constructor", "durationSec": 8, "alternate": false, "inputs": [{"item":"raw-quartz","amount":3}], "outputs": [{"item":"silica","amount":5}], "verified": true },
+    { "id": "alt-cheap-silica", "name": "Cheap Silica", "nameDe": "Guenstiges Silika", "building": "assembler", "durationSec": 8, "alternate": true, "inputs": [{"item":"raw-quartz","amount":3},{"item":"limestone","amount":5}], "outputs": [{"item":"silica","amount":7}], "verified": true },
+
+    { "id": "quartz-crystal", "name": "Quartz Crystal", "nameDe": "Quarzkristall", "building": "constructor", "durationSec": 8, "alternate": false, "inputs": [{"item":"raw-quartz","amount":5}], "outputs": [{"item":"quartz-crystal","amount":3}], "verified": true },
+    { "id": "alt-fused-quartz-crystal", "name": "Fused Quartz Crystal", "nameDe": "Verschmolzener Quarzkristall", "building": "foundry", "durationSec": 20, "alternate": true, "inputs": [{"item":"raw-quartz","amount":25},{"item":"coal","amount":12}], "outputs": [{"item":"quartz-crystal","amount":18}], "verified": true },
+    { "id": "alt-pure-quartz-crystal", "name": "Pure Quartz Crystal", "nameDe": "Reiner Quarzkristall", "building": "refinery", "durationSec": 8, "alternate": true, "inputs": [{"item":"raw-quartz","amount":9},{"item":"water","amount":5}], "outputs": [{"item":"quartz-crystal","amount":7}], "verified": true },
+
+    { "id": "reinforced-iron-plate", "name": "Reinforced Iron Plate", "nameDe": "Verstaerkte Eisenplatte", "building": "assembler", "durationSec": 12, "alternate": false, "inputs": [{"item":"iron-plate","amount":6},{"item":"screw","amount":12}], "outputs": [{"item":"reinforced-iron-plate","amount":1}], "verified": true },
+    { "id": "alt-stitched-iron-plate", "name": "Stitched Iron Plate", "nameDe": "Genaehte Eisenplatte", "building": "assembler", "durationSec": 32, "alternate": true, "inputs": [{"item":"iron-plate","amount":10},{"item":"wire","amount":20}], "outputs": [{"item":"reinforced-iron-plate","amount":3}], "verified": true },
+    { "id": "alt-bolted-iron-plate", "name": "Bolted Iron Plate", "nameDe": "Verschraubte Eisenplatte", "building": "assembler", "durationSec": 12, "alternate": true, "inputs": [{"item":"iron-plate","amount":18},{"item":"screw","amount":50}], "outputs": [{"item":"reinforced-iron-plate","amount":3}], "verified": true },
+    { "id": "alt-adhered-iron-plate", "name": "Adhered Iron Plate", "nameDe": "Verklebte Eisenplatte", "building": "assembler", "durationSec": 16, "alternate": true, "inputs": [{"item":"iron-plate","amount":3},{"item":"rubber","amount":1}], "outputs": [{"item":"reinforced-iron-plate","amount":1}], "verified": true },
+
+    { "id": "rotor", "name": "Rotor", "nameDe": "Rotor", "building": "assembler", "durationSec": 15, "alternate": false, "inputs": [{"item":"iron-rod","amount":5},{"item":"screw","amount":25}], "outputs": [{"item":"rotor","amount":1}], "verified": true },
+    { "id": "alt-copper-rotor", "name": "Copper Rotor", "nameDe": "Kupferrotor", "building": "assembler", "durationSec": 16, "alternate": true, "inputs": [{"item":"copper-sheet","amount":6},{"item":"screw","amount":52}], "outputs": [{"item":"rotor","amount":3}], "verified": true },
+    { "id": "alt-steel-rotor", "name": "Steel Rotor", "nameDe": "Stahlrotor", "building": "assembler", "durationSec": 12, "alternate": true, "inputs": [{"item":"steel-pipe","amount":2},{"item":"wire","amount":6}], "outputs": [{"item":"rotor","amount":1}], "verified": true },
+
+    { "id": "stator", "name": "Stator", "nameDe": "Stator", "building": "assembler", "durationSec": 12, "alternate": false, "inputs": [{"item":"steel-pipe","amount":3},{"item":"wire","amount":8}], "outputs": [{"item":"stator","amount":1}], "verified": true },
+    { "id": "alt-quickwire-stator", "name": "Quickwire Stator", "nameDe": "Schnelldraht-Stator", "building": "assembler", "durationSec": 15, "alternate": true, "inputs": [{"item":"steel-pipe","amount":4},{"item":"quickwire","amount":15}], "outputs": [{"item":"stator","amount":2}], "verified": true },
+
+    { "id": "motor", "name": "Motor", "nameDe": "Motor", "building": "assembler", "durationSec": 12, "alternate": false, "inputs": [{"item":"rotor","amount":2},{"item":"stator","amount":2}], "outputs": [{"item":"motor","amount":1}], "verified": true },
+
+    { "id": "modular-frame", "name": "Modular Frame", "nameDe": "Modularer Rahmen", "building": "assembler", "durationSec": 60, "alternate": false, "inputs": [{"item":"reinforced-iron-plate","amount":3},{"item":"iron-rod","amount":12}], "outputs": [{"item":"modular-frame","amount":2}], "verified": true },
+
+    { "id": "encased-industrial-beam", "name": "Encased Industrial Beam", "nameDe": "Umhuellter Industrietraeger", "building": "assembler", "durationSec": 10, "alternate": false, "inputs": [{"item":"steel-beam","amount":3},{"item":"concrete","amount":6}], "outputs": [{"item":"encased-industrial-beam","amount":1}], "verified": true },
+    { "id": "alt-encased-industrial-pipe", "name": "Encased Industrial Pipe", "nameDe": "Umhuelltes Industrierohr", "building": "assembler", "durationSec": 15, "alternate": true, "inputs": [{"item":"steel-pipe","amount":6},{"item":"concrete","amount":5}], "outputs": [{"item":"encased-industrial-beam","amount":1}], "verified": true },
+
+    { "id": "circuit-board", "name": "Circuit Board", "nameDe": "Platine", "building": "assembler", "durationSec": 8, "alternate": false, "inputs": [{"item":"copper-sheet","amount":2},{"item":"plastic","amount":4}], "outputs": [{"item":"circuit-board","amount":1}], "verified": true },
+
+    { "id": "plastic", "name": "Plastic", "nameDe": "Kunststoff", "building": "refinery", "durationSec": 6, "alternate": false, "inputs": [{"item":"crude-oil","amount":3}], "outputs": [{"item":"plastic","amount":2},{"item":"heavy-oil-residue","amount":1}], "verified": true },
+    { "id": "residual-plastic", "name": "Residual Plastic", "nameDe": "Rest-Kunststoff", "building": "refinery", "durationSec": 6, "alternate": false, "inputs": [{"item":"polymer-resin","amount":6},{"item":"water","amount":2}], "outputs": [{"item":"plastic","amount":2}], "verified": true },
+    { "id": "alt-recycled-plastic", "name": "Recycled Plastic", "nameDe": "Recycelter Kunststoff", "building": "refinery", "durationSec": 12, "alternate": true, "inputs": [{"item":"rubber","amount":6},{"item":"fuel","amount":6}], "outputs": [{"item":"plastic","amount":12}], "verified": true },
+
+    { "id": "rubber", "name": "Rubber", "nameDe": "Kautschuk", "building": "refinery", "durationSec": 6, "alternate": false, "inputs": [{"item":"crude-oil","amount":3}], "outputs": [{"item":"rubber","amount":2},{"item":"heavy-oil-residue","amount":2}], "verified": true },
+    { "id": "residual-rubber", "name": "Residual Rubber", "nameDe": "Rest-Kautschuk", "building": "refinery", "durationSec": 6, "alternate": false, "inputs": [{"item":"polymer-resin","amount":4},{"item":"water","amount":4}], "outputs": [{"item":"rubber","amount":2}], "verified": true },
+    { "id": "alt-recycled-rubber", "name": "Recycled Rubber", "nameDe": "Recycelter Kautschuk", "building": "refinery", "durationSec": 12, "alternate": true, "inputs": [{"item":"plastic","amount":6},{"item":"fuel","amount":6}], "outputs": [{"item":"rubber","amount":12}], "verified": true },
+
+    { "id": "fuel", "name": "Fuel", "nameDe": "Treibstoff", "building": "refinery", "durationSec": 6, "alternate": false, "inputs": [{"item":"crude-oil","amount":6}], "outputs": [{"item":"fuel","amount":4},{"item":"polymer-resin","amount":3}], "verified": true },
+    { "id": "residual-fuel", "name": "Residual Fuel", "nameDe": "Rest-Treibstoff", "building": "refinery", "durationSec": 6, "alternate": false, "inputs": [{"item":"heavy-oil-residue","amount":6}], "outputs": [{"item":"fuel","amount":4}], "verified": true },
+    { "id": "alt-diluted-fuel", "name": "Diluted Fuel", "nameDe": "Verduennter Treibstoff", "building": "blender", "durationSec": 6, "alternate": true, "inputs": [{"item":"heavy-oil-residue","amount":5},{"item":"water","amount":10}], "outputs": [{"item":"fuel","amount":10}], "verified": true },
+
+    { "id": "alumina-solution", "name": "Alumina Solution", "nameDe": "Aluminiumoxidloesung", "building": "refinery", "durationSec": 6, "alternate": false, "inputs": [{"item":"bauxite","amount":12},{"item":"water","amount":18}], "outputs": [{"item":"alumina-solution","amount":12},{"item":"silica","amount":5}], "verified": true },
+    { "id": "alt-sloppy-alumina", "name": "Sloppy Alumina", "nameDe": "Schlampiges Aluminiumoxid", "building": "refinery", "durationSec": 3, "alternate": true, "inputs": [{"item":"bauxite","amount":10},{"item":"water","amount":10}], "outputs": [{"item":"alumina-solution","amount":12}], "verified": true },
+
+    { "id": "aluminum-scrap", "name": "Aluminum Scrap", "nameDe": "Aluminiumschrott", "building": "refinery", "durationSec": 1, "alternate": false, "inputs": [{"item":"alumina-solution","amount":4},{"item":"coal","amount":2}], "outputs": [{"item":"aluminum-scrap","amount":6},{"item":"water","amount":2}], "verified": true }
+  ]
+}

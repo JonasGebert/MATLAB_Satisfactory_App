@@ -1,0 +1,48 @@
+{
+  "_meta": {
+    "gameVersion": "1.1",
+    "checkedAgainst": "https://satisfactory.wiki.gg/wiki/Resource_node , https://satisfactory.wiki.gg/wiki/Miner , https://satisfactory.wiki.gg/wiki/Oil_Extractor , https://satisfactory.wiki.gg/wiki/Water_Extractor",
+    "checkedOn": "2026-08-23",
+    "complete": false,
+    "note": "Resource Wells fehlen noch - siehe docs/GAME_MECHANICS.md, Offene Punkte."
+  },
+  "purityFactors": { "impure": 0.5, "normal": 1.0, "pure": 2.0 },
+  "clock": {
+    "minPercent": 1,
+    "maxPercent": 250,
+    "powerExponent": 1.321928,
+    "powerExponentNote": "= log2(2.5); gilt fuer Produktionsgebaeude und Extraktoren, NICHT fuer Generatoren (die skalieren linear)",
+    "maxPowerShards": 3,
+    "percentPerShard": 50,
+    "verified": true
+  },
+  "miners": [
+    { "building": "miner-mk1", "baseRatePerMinute": 60,  "verified": true },
+    { "building": "miner-mk2", "baseRatePerMinute": 120, "verified": true },
+    { "building": "miner-mk3", "baseRatePerMinute": 240, "verified": true }
+  ],
+  "fluidExtractors": [
+    { "building": "water-extractor", "item": "water",     "ratePerMinute": { "any": 120 }, "usesPurity": false, "verified": true },
+    { "building": "oil-extractor",   "item": "crude-oil", "ratePerMinute": { "impure": 60, "normal": 120, "pure": 240 }, "usesPurity": true, "verified": true }
+  ],
+  "resources": [
+    { "id": "iron-ore",     "extractor": "miner", "nodes": { "impure": 39, "normal": 42, "pure": 46 }, "maxRatePerMinute": 92100, "verified": true },
+    { "id": "copper-ore",   "extractor": "miner", "nodes": { "impure": 13, "normal": 29, "pure": 13 }, "maxRatePerMinute": 36900, "verified": true },
+    { "id": "limestone",    "extractor": "miner", "nodes": { "impure": 15, "normal": 50, "pure": 29 }, "maxRatePerMinute": 69300, "verified": true },
+    { "id": "coal",         "extractor": "miner", "nodes": { "impure": 15, "normal": 31, "pure": 16 }, "maxRatePerMinute": 42300, "verified": true },
+    { "id": "caterium-ore", "extractor": "miner", "nodes": { "impure": 0,  "normal": 9,  "pure": 8  }, "maxRatePerMinute": 15000, "verified": true },
+    { "id": "raw-quartz",   "extractor": "miner", "nodes": { "impure": 3,  "normal": 7,  "pure": 7  }, "maxRatePerMinute": 13500, "verified": true },
+    { "id": "sulfur",       "extractor": "miner", "nodes": { "impure": 6,  "normal": 5,  "pure": 5  }, "maxRatePerMinute": 10800, "verified": true },
+    { "id": "bauxite",      "extractor": "miner", "nodes": { "impure": 5,  "normal": 6,  "pure": 6  }, "maxRatePerMinute": 12300, "verified": true },
+    { "id": "uranium",      "extractor": "miner", "nodes": { "impure": 3,  "normal": 2,  "pure": 0  }, "maxRatePerMinute": 2100,  "verified": true },
+    { "id": "sam",          "extractor": "miner", "nodes": { "impure": 10, "normal": 6,  "pure": 3  }, "maxRatePerMinute": 10200, "verified": true },
+    { "id": "crude-oil",    "extractor": "oil-extractor", "nodes": { "impure": 10, "normal": 12, "pure": 8 }, "wells": { "impure": 8, "normal": 6, "pure": 4 }, "maxRatePerMinute": 12600, "verified": true },
+    { "id": "water",        "extractor": "water-extractor", "nodes": null, "maxRatePerMinute": null, "note": "praktisch unbegrenzt - jede Wasserflaeche traegt Extraktoren", "verified": true }
+  ],
+  "somersloop": {
+    "totalInGame": 106,
+    "outputFormula": "1 + belegteSlots/GesamtSlots",
+    "powerFormula": "(1 + belegteSlots/GesamtSlots)^2",
+    "verified": true
+  }
+}

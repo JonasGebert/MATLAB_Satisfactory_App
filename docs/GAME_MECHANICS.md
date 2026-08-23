@@ -225,7 +225,9 @@ Werte, die noch geprueft werden muessen, bevor sie in `data/` mit `"verified": t
 - [ ] Resource Well Pressurizer: Leistung, Satellitenraten je Reinheit, Anzahl Satelliten pro Well.
 - [ ] Verpacker und Mixer: Leistung und Slotzahlen direkt auf der jeweiligen Wiki-Seite gegenpruefen.
 - [ ] Teilchenbeschleuniger / Quantenkodierer / Konverter: exakte Leistungsspannen je Rezept.
-- [ ] Vollstaendige Alt-Rezeptliste (die kuratierte Datenbasis deckt bisher nur die Grundketten).
+- [x] Rezepte der Grundketten und ihre Alt-Rezepte: 74 Stueck, alle einzeln gegen die Wiki-Itemseite geprueft (2026-08-23).
+- [ ] Rezepte mit Schwefelsaeure, Petrolkoks, verdichteter Kohle, Stickstoff oder verpackten Fluiden fehlen noch.
+- [ ] Rezepte ab Tier 8 (Kernkette, Ficsonium, Quantentechnik) fehlen komplett.
 - [ ] AWESOME-Sink-Punktwerte pro Item (fuer die Zielfunktion "minimiere Rohstoffwert").
 - [ ] Foerderband-Lift-Durchsatz (im Wiki nicht in der Bandtabelle enthalten).
 

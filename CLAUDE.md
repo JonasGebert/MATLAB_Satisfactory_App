@@ -68,8 +68,13 @@ Diese sind nicht verhandelbar. Wenn eine Aufgabe sie zu brechen verlangt, erst n
 3. Im Commit die Wiki-Seite nennen, gegen die geprueft wurde.
 
 Erfundene Werte sind schlimmer als fehlende. Ein unvollstaendiges Rezeptset ist okay,
-ein falsches nicht. Wenn ein Wert unsicher ist: `"verified": false` setzen und in
-`docs/GAME_MECHANICS.md` unter "Offene Punkte" eintragen.
+ein falsches nicht.
+
+`"verified": false` ist ein **Arbeitszustand, kein Ablagezustand**. Solange ein Eintrag so
+markiert ist, faellt `tests/tRecipeRates.m` - und damit darf er nicht auf `main`. Wer einen
+Wert nicht belegen kann, laesst ihn weg und traegt ihn in `docs/GAME_MECHANICS.md` unter
+"Offene Punkte" ein. Eine fehlende Zeile meldet der Solver als unloesbar; eine falsche Zeile
+liefert eine Zahl, der man ansieht, dass sie stimmt.
 
 ## Antwortstil in diesem Repo
 

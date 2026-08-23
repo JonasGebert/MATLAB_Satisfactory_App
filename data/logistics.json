@@ -1,0 +1,20 @@
+{
+  "_meta": {
+    "gameVersion": "1.1",
+    "checkedAgainst": "https://satisfactory.wiki.gg/wiki/Conveyor_Belt , https://satisfactory.wiki.gg/wiki/Pipeline",
+    "checkedOn": "2026-08-23",
+    "complete": true
+  },
+  "belts": [
+    { "id": "belt-mk1", "name": "Conveyor Belt Mk.1", "tier": 1, "itemsPerMinute": 60,   "verified": true },
+    { "id": "belt-mk2", "name": "Conveyor Belt Mk.2", "tier": 2, "itemsPerMinute": 120,  "verified": true },
+    { "id": "belt-mk3", "name": "Conveyor Belt Mk.3", "tier": 3, "itemsPerMinute": 270,  "verified": true },
+    { "id": "belt-mk4", "name": "Conveyor Belt Mk.4", "tier": 4, "itemsPerMinute": 480,  "verified": true },
+    { "id": "belt-mk5", "name": "Conveyor Belt Mk.5", "tier": 5, "itemsPerMinute": 780,  "verified": true },
+    { "id": "belt-mk6", "name": "Conveyor Belt Mk.6", "tier": 6, "itemsPerMinute": 1200, "verified": true }
+  ],
+  "pipes": [
+    { "id": "pipe-mk1", "name": "Pipeline Mk.1", "tier": 1, "cubicMetersPerMinute": 300, "verified": true },
+    { "id": "pipe-mk2", "name": "Pipeline Mk.2", "tier": 2, "cubicMetersPerMinute": 600, "verified": true }
+  ]
+}

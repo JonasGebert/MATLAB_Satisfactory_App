@@ -48,9 +48,14 @@ die Spielformeln mit Quellenangabe in [docs/GAME_MECHANICS.md](docs/GAME_MECHANI
 ## Stand
 
 Geruest steht, Kernformeln (Takt, Foerderung, Somersloop) sind implementiert und getestet.
-Solver und UI sind als Skelett angelegt – siehe [docs/ROADMAP.md](docs/ROADMAP.md).
+Solver und UI sind als Skelett angelegt - siehe [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Datenstand
 
-Spielversion **1.1**. Die Werte in `data/` sind handgepflegt und gegen das offizielle
-Wiki geprueft; jede Datei nennt in `_meta` ihre Quelle und ihren Pruefstand.
+Spielversion **1.1**. 74 Rezepte (32 Standard, 42 Alt-Rezepte), 43 Items, 16 Gebaeude -
+jeder Eintrag einzeln gegen die Wiki-Seite des jeweiligen Items geprueft, Stand 2026-08-23.
+Jede Datei nennt in `_meta` ihre Quellen und ihren Pruefstand.
+
+Was fehlt: Rezepte mit Schwefelsaeure, Petrolkoks, verdichteter Kohle, Stickstoff oder
+verpackten Fluiden, sowie alles ab Tier 8. Die Liste steht in
+[docs/GAME_MECHANICS.md](docs/GAME_MECHANICS.md) unter "Offene Punkte".
