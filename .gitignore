@@ -1,0 +1,33 @@
+# MATLAB
+*.asv
+*.autosave
+*.m~
+slprj/
+sccprj/
+codegen/
+*.mex*
+*.slxc
+
+# MATLAB Project / App Designer Artefakte
+resources/project/
+*.mlapp.bak
+
+# Build- und Testausgaben
+build/
+out/
+testreports/
+*.xml.tap
+coverage/
+
+# Generierte Datenbasis (aus data/*.json erzeugt, nie committen)
+data/generated/
+*.mat
+
+# Betriebssystem
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor
+.vscode/
+.idea/

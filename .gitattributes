@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.m      text diff=matlab
+*.json   text
+*.md     text
+
+# Binaerformate: nie mergen versuchen
+*.mlapp  binary
+*.mat    binary
+*.fig    binary
+*.mlx    binary
+*.prj    binary
+*.png    binary
