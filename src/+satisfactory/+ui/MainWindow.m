@@ -34,12 +34,12 @@ classdef MainWindow < handle
                 "Position", [100 100 1000 640]);
 
             root = uigridlayout(obj.Figure, [2 2]);
-            root.RowHeight   = {"1x", 28};
-            root.ColumnWidth = {360, "1x"};
+            % char statt string: RowHeight/ColumnWidth erwarten '1x' als Zeichenvektor.
+            root.RowHeight   = {'1x', 28};
+            root.ColumnWidth = {360, '1x'};
 
             obj.SourcePanel = satisfactory.ui.panel.SourcePanel(root, obj.Db);
-            obj.SourcePanel.Layout.Row = 1;
-            obj.SourcePanel.Layout.Column = 1;
+            obj.SourcePanel.place(1, 1);
 
             placeholder = uipanel(root, "Title", "Produktionskette");
             placeholder.Layout.Row = 1;

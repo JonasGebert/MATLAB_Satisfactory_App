@@ -1,6 +1,7 @@
 classdef SourcePanel < handle
     % SOURCEPANEL  Vorwaertsmodus: Ressource, Reinheit, Miner, Takt -> Rate, Strom, Band.
-    %   Rechnet ausschliesslich ueber satisfactory.model.* - keine Spielzahl in dieser Datei.
+    %   Rechnet ausschliesslich ueber satisfactory.model.* und liest ausschliesslich
+    %   ueber satisfactory.data.Database - keine Spielzahl und kein Dateizugriff hier.
 
     properties (SetAccess = private)
         Panel        matlab.ui.container.Panel
@@ -14,10 +15,6 @@ classdef SourcePanel < handle
         BeltLabel    matlab.ui.control.Label
     end
 
-    properties (Dependent)
-        Layout
-    end
-
     methods
         function obj = SourcePanel(parent, db)
             arguments
@@ -29,8 +26,18 @@ classdef SourcePanel < handle
             obj.refresh();
         end
 
-        function l = get.Layout(obj)
-            l = obj.Panel.Layout;
+        function place(obj, row, col)
+            % PLACE  Setzt das Panel in die Zelle des Eltern-Grids.
+            %   Bewusst eine Methode statt einer Dependent-Property "Layout":
+            %   obj.Panel.Layout.Row = 1 waere von aussen ein Get-Modify-Set auf
+            %   die Property, und MATLAB verlangt dafuer einen Setter.
+            arguments
+                obj
+                row (1,:) double
+                col (1,:) double
+            end
+            obj.Panel.Layout.Row = row;
+            obj.Panel.Layout.Column = col;
         end
     end
 
@@ -39,29 +46,33 @@ classdef SourcePanel < handle
             obj.Panel = uipanel(parent, "Title", "Foerderung");
             g = uigridlayout(obj.Panel, [8 2]);
             g.RowHeight   = repmat({26}, 1, 8);
-            g.ColumnWidth = {110, "1x"};
+            g.ColumnWidth = {110, '1x'};
 
-            mineable = obj.Db.Resources(arrayfun(@(r) r.Extractor == "miner", obj.Db.Resources));
-            names = strings(1, numel(mineable));
+            isMiner  = arrayfun(@(r) r.Extractor == "miner", obj.Db.Resources);
+            mineable = obj.Db.Resources(isMiner);
+
+            names = cell(1, numel(mineable));
+            ids   = cell(1, numel(mineable));
             for k = 1:numel(mineable)
                 it = obj.Db.item(mineable(k).Id);
-                names(k) = it.NameDe;
+                names{k} = char(it.NameDe);
+                ids{k}   = char(mineable(k).Id);
             end
 
             uilabel(g, "Text", "Ressource");
-            obj.ResourceDrop = uidropdown(g, "Items", names, ...
-                "ItemsData", [mineable.Id], "ValueChangedFcn", @(~,~) obj.refresh());
+            obj.ResourceDrop = uidropdown(g, "Items", names, "ItemsData", ids, ...
+                "ValueChangedFcn", @(~,~) obj.refresh());
 
             uilabel(g, "Text", "Reinheit");
             obj.PurityDrop = uidropdown(g, ...
-                "Items", ["unrein" "normal" "rein"], ...
-                "ItemsData", ["impure" "normal" "pure"], "Value", "normal", ...
+                "Items", {'unrein', 'normal', 'rein'}, ...
+                "ItemsData", {'impure', 'normal', 'pure'}, "Value", 'normal', ...
                 "ValueChangedFcn", @(~,~) obj.refresh());
 
             uilabel(g, "Text", "Miner");
             obj.MinerDrop = uidropdown(g, ...
-                "Items", ["Mk.1" "Mk.2" "Mk.3"], ...
-                "ItemsData", ["miner-mk1" "miner-mk2" "miner-mk3"], ...
+                "Items", {'Mk.1', 'Mk.2', 'Mk.3'}, ...
+                "ItemsData", {'miner-mk1', 'miner-mk2', 'miner-mk3'}, ...
                 "ValueChangedFcn", @(~,~) obj.refresh());
 
             uilabel(g, "Text", "Takt [%]");
@@ -86,36 +97,25 @@ classdef SourcePanel < handle
             purity  = string(obj.PurityDrop.Value);
             clock   = obj.ClockField.Value;
 
-            base = obj.baseRateFor(minerId);
-            bld  = obj.Db.building(minerId);
+            m   = obj.Db.miner(minerId);
+            bld = obj.Db.building(minerId);
 
-            rate  = satisfactory.model.Extraction.rate(base, purity, clock);
+            rate  = satisfactory.model.Extraction.rate(m.baseRatePerMinute, purity, clock);
             power = satisfactory.model.Extraction.power(bld.nominalPowerMW(), clock);
 
-            tiers = struct( ...
-                "tier",     num2cell([obj.Db.Belts.tier]), ...
-                "capacity", num2cell([obj.Db.Belts.itemsPerMinute]));
+            capacities = [obj.Db.Belts.itemsPerMinute];
+            tiers = struct("tier", num2cell([obj.Db.Belts.tier]), ...
+                           "capacity", num2cell(capacities));
             tier = satisfactory.model.Logistics.requiredTier(rate, tiers);
 
             obj.RateLabel.Text  = sprintf("%.4g Items/min", rate);
             obj.PowerLabel.Text = sprintf("%.4g MW", power);
             if isnan(tier)
-                obj.BeltLabel.Text = sprintf("kein Band reicht - %d parallele Mk.6", ...
-                    satisfactory.model.Logistics.parallelLines(rate, max([obj.Db.Belts.itemsPerMinute])));
+                n = satisfactory.model.Logistics.parallelLines(rate, max(capacities));
+                obj.BeltLabel.Text = sprintf("kein Band reicht - %d x Mk.6", n);
             else
                 obj.BeltLabel.Text = sprintf("Mk.%d", tier);
             end
-        end
-
-        function base = baseRateFor(obj, minerId)
-            % Grundrate aus resources.json, nicht aus dem Code.
-            j = satisfactory.util.readJson(fullfile(obj.Db.DataDir, "resources.json"));
-            miners = satisfactory.util.toStructArray(j.miners);
-            idx = find(strcmp({miners.building}, minerId), 1);
-            if isempty(idx)
-                error("satisfactory:ui:unknownMiner", "Unbekannter Miner: %s", minerId);
-            end
-            base = miners(idx).baseRatePerMinute;
         end
     end
 end

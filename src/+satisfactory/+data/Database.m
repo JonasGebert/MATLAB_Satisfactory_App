@@ -14,6 +14,8 @@ classdef Database < handle
         Resources  (1,:) satisfactory.data.ResourceNode
         Belts      (1,:) struct
         Pipes      (1,:) struct
+        Miners     (1,:) struct   % building, baseRatePerMinute
+        FluidExtractors (1,:) struct
         Clock      (1,1) struct
         DataDir    (1,1) string
     end
@@ -71,6 +73,20 @@ classdef Database < handle
             rs = obj.Recipes(keep);
         end
 
+        function m = miner(obj, buildingId)
+            % MINER  Grunddaten einer Miner-Stufe aus resources.json.
+            arguments
+                obj
+                buildingId (1,1) string
+            end
+            idx = find(string({obj.Miners.building}) == buildingId, 1);
+            if isempty(idx)
+                error("satisfactory:data:unknownId", ...
+                    "Miner '%s' steht nicht in der Datenbasis.", buildingId);
+            end
+            m = obj.Miners(idx);
+        end
+
         function rs = enabledRecipes(obj, allowedAlternates)
             % ENABLEDRECIPES  Standardrezepte plus die freigeschalteten Alt-Rezepte.
             %   Die Datenbasis filtert nie selbst - der Aufrufer entscheidet.
@@ -104,6 +120,8 @@ classdef Database < handle
             obj.Resources = arrayfun(@satisfactory.data.ResourceNode.fromStruct, ...
                 satisfactory.util.toStructArray(j.resources));
             obj.Clock = j.clock;
+            obj.Miners = satisfactory.util.toStructArray(j.miners);
+            obj.FluidExtractors = satisfactory.util.toStructArray(j.fluidExtractors);
 
             j = raw("logistics.json");
             obj.Belts = satisfactory.util.toStructArray(j.belts);
